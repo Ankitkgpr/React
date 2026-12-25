@@ -7,34 +7,59 @@ const Post = ({ post }) => {
   const { deletePost } = useContext(PostList);
 
   return (
-    <div className="card post-card" style={{ width: "30rem" }}>
+    <div className="card post-card mb-3" style={{ width: "30rem", maxWidth: "100%" }}>
       <div className="card-body">
-        <h5 className="card-title">
-          {post.title}
 
-          <span
-            className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+        <div className="d-flex justify-content-between align-items-center">
+          <span className="badge text-bg-success">
+            Worker
+          </span>
+
+          <button
+            type="button"
+            className="btn btn-outline-danger btn-sm"
+            aria-label="Delete post"
             onClick={() => deletePost(post.id)}
           >
             <AiFillDelete />
-          </span>
+          </button>
+        </div>
+
+        <h5 className="card-title mt-3">
+          {post.title}
         </h5>
 
-        <p className="card-text">{post.body}</p>
+        <h6 className="text-primary">
+          Name: {post.userId || "Worker"}
+        </h6>
 
-        {post.tags.map((tag) => (
-          <span key={tag} className="badge text-bg-primary hashtag">
-            {tag}
-          </span>
-        ))}
+        <p className="card-text">
+          {post.body}
+        </p>
 
-        <div className="alert alert-success reactions" role="alert">
-          This post has {post.reactions.likes} likes and{" "}
-          {post.reactions.dislikes} dislikes.
+        <div className="mb-3">
+          {(post.tags || []).map((tag, index) => (
+            <span
+              key={`${tag}-${index}`}
+              className="badge text-bg-primary me-2 mb-2"
+            >
+              #{tag}
+            </span>
+          ))}
         </div>
+
+        <div className="alert alert-success mb-0">
+          <strong>Likes:</strong>{" "}
+          {post.reactions?.likes ?? 0}
+          {" | "}
+          <strong>Dislikes:</strong>{" "}
+          {post.reactions?.dislikes ?? 0}
+        </div>
+
       </div>
     </div>
   );
 };
 
 export default Post;
+

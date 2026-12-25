@@ -1,44 +1,29 @@
+
+import { useContext } from "react";
+import { PostList } from "../store/post-list-store";
+
 const Header = () => {
+  const { searchText, setSearchText } = useContext(PostList);
+
   return (
     <header className="p-3 text-bg-dark">
       <div className="container">
-        <div className="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
-          <a
-            href="/"
-            className="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none"
-          >
-            <svg
-              className="bi me-2"
-              width="40"
-              height="32"
-              role="img"
-              aria-label="Bootstrap"
-            >
-              <use xlinkHref="#bootstrap"></use>
-            </svg>
-          </a>
+        <div className="d-flex flex-wrap align-items-center">
 
-          <ul className="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+          {/* Navigation Links */}
+          <ul className="nav me-4">
             <li>
-              <a href="#" className="nav-link px-2 text-secondary">
+              <a href="/" className="nav-link px-2 text-white">
                 Home
               </a>
             </li>
+
             <li>
               <a href="#" className="nav-link px-2 text-white">
                 Features
               </a>
             </li>
-            <li>
-              <a href="#" className="nav-link px-2 text-white">
-                Pricing
-              </a>
-            </li>
-            <li>
-              <a href="#" className="nav-link px-2 text-white">
-                FAQs
-              </a>
-            </li>
+
             <li>
               <a href="#" className="nav-link px-2 text-white">
                 About
@@ -46,26 +31,22 @@ const Header = () => {
             </li>
           </ul>
 
+          {/* Search Bar - Right Side */}
           <form
-            className="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3"
+            className="col-12 col-md-5 col-lg-4 mt-3 mt-lg-0 ms-auto"
             role="search"
+            onSubmit={(event) => event.preventDefault()}
           >
             <input
               type="search"
-              className="form-control form-control-dark text-bg-dark"
-              placeholder="Search..."
-              aria-label="Search"
+              className="form-control"
+              placeholder="Find electrician, plumber, carpenter..."
+              aria-label="Search workers"
+              value={searchText}
+              onChange={(event) => setSearchText(event.target.value)}
             />
           </form>
 
-          <div className="text-end">
-            <button type="button" className="btn btn-outline-light me-2">
-              Login
-            </button>
-            <button type="button" className="btn btn-warning">
-              Sign-up
-            </button>
-          </div>
         </div>
       </div>
     </header>

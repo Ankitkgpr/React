@@ -1,58 +1,56 @@
+
 const Sidebar = ({ selectedTab, setSelectedTab }) => {
   return (
     <div
       className="d-flex flex-column flex-shrink-0 p-3 text-bg-dark sidebar"
       style={{ width: "180px" }}
     >
+      {/* WorkOn Logo at Top */}
       <a
         href="/"
-        className="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none"
+        className="d-flex align-items-center mb-3 text-white text-decoration-none"
       >
-        <svg className="bi pe-none me-2" width="40" height="32">
-          <use xlinkHref="#bootstrap"></use>
-        </svg>
-        <span className="fs-4">WorkOn</span>
+        <span className="fs-3 fw-bold">WorkON</span>
       </a>
+
       <hr />
+
+      {/* Sidebar Navigation */}
       <ul className="nav nav-pills flex-column mb-auto">
-        <li
-          className="nav-item"
-          onClick={() => {
-            setSelectedTab("Home");
-          }}
-        >
+        <li className="nav-item">
           <a
             href="#"
+            onClick={(event) => {
+              event.preventDefault();
+              setSelectedTab("Home");
+            }}
             className={`nav-link text-white ${
-              selectedTab === "Home" && "active"
+              selectedTab === "Home" ? "active" : ""
             }`}
-            aria-current="page"
           >
-            <svg className="bi pe-none me-2" width="16" height="16">
-              <use xlinkHref="#home"></use>
-            </svg>
             Home
           </a>
         </li>
-        <li
-          onClick={() => {
-            setSelectedTab("Create Post");
-          }}
-        >
+
+        <li>
           <a
             href="#"
+            onClick={(event) => {
+              event.preventDefault();
+              setSelectedTab("Create Post");
+            }}
             className={`nav-link text-white ${
-              selectedTab === "Create Post" && "active"
+              selectedTab === "Create Post" ? "active" : ""
             }`}
           >
-            <svg className="bi pe-none me-2" width="16" height="16">
-              <use xlinkHref="#speedometer2"></use>
-            </svg>
             Create Post
           </a>
         </li>
       </ul>
+
       <hr />
+
+      {/* User Profile */}
       <div className="dropdown">
         <a
           href="#"
@@ -62,36 +60,27 @@ const Sidebar = ({ selectedTab, setSelectedTab }) => {
         >
           <img
             src="https://github.com/mdo.png"
-            alt=""
+            alt="User profile"
             width="32"
             height="32"
             className="rounded-circle me-2"
           />
           <strong>mdo</strong>
         </a>
+
         <ul className="dropdown-menu dropdown-menu-dark text-small shadow">
           <li>
-            <a className="dropdown-item" href="#">
-              New project...
-            </a>
+            <a className="dropdown-item" href="#">New project...</a>
           </li>
           <li>
-            <a className="dropdown-item" href="#">
-              Settings
-            </a>
+            <a className="dropdown-item" href="#">Settings</a>
           </li>
           <li>
-            <a className="dropdown-item" href="#">
-              Profile
-            </a>
+            <a className="dropdown-item" href="#">Profile</a>
           </li>
+          <li><hr className="dropdown-divider" /></li>
           <li>
-            <hr className="dropdown-divider" />
-          </li>
-          <li>
-            <a className="dropdown-item" href="#">
-              Sign out
-            </a>
+            <a className="dropdown-item" href="#">Sign out</a>
           </li>
         </ul>
       </div>

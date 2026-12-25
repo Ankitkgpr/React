@@ -1,26 +1,44 @@
-import { createContext, useReducer } from "react";
+
+import {
+  createContext,
+  useReducer,
+  useCallback,
+  useState,
+} from "react";
 
 export const PostList = createContext({
   postList: [],
   addPost: () => {},
   addInitialPosts: () => {},
   deletePost: () => {},
+  searchText: "",
+  setSearchText: () => {},
 });
 
 const postListReducer = (currPostList, action) => {
-  let newPostList = currPostList;
+  switch (action.type) {
+    case "ADD_POST":
+      return [action.payload, ...currPostList];
 
-  if (action.type === "DELETE_POST") {
-    newPostList = currPostList.filter(
-      (post) => post.id !== action.payload.postId
-    );
-  } else if (action.type === "ADD_INITIAL_POSTS") {
-    newPostList = action.payload.posts;
-  } else if (action.type === "ADD_POST") {
-    newPostList = [action.payload, ...currPostList];
+    case "ADD_INITIAL_POSTS":
+      return [
+        ...currPostList,
+        ...action.payload.posts.filter(
+          (initialPost) =>
+            !currPostList.some(
+              (post) => post.id === initialPost.id
+            )
+        ),
+      ];
+
+    case "DELETE_POST":
+      return currPostList.filter(
+        (post) => post.id !== action.payload.postId
+      );
+
+    default:
+      return currPostList;
   }
-
-  return newPostList;
 };
 
 const PostListProvider = ({ children }) => {
@@ -29,37 +47,43 @@ const PostListProvider = ({ children }) => {
     []
   );
 
-  const addPost = (userId, postTitle, postBody, reactions, tags) => {
-    dispatchPostList({
-      type: "ADD_POST",
-      payload: {
-        id: Date.now(),
+  const [searchText, setSearchText] = useState("");
+
+  // Add a new worker post
+  const addPost = useCallback(
+    (userId, postTitle, postBody, reactions, tags) => {
+      const newPost = {
+        id: `local-${Date.now()}-${Math.random()}`,
+        userId,
         title: postTitle,
         body: postBody,
-        reactions: reactions,
-        userId: userId,
-        tags: tags,
-      },
-    });
-  };
+        reactions,
+        tags,
+      };
 
-  const addInitialPosts = (posts) => {
+      dispatchPostList({
+        type: "ADD_POST",
+        payload: newPost,
+      });
+    },
+    []
+  );
+
+  // Add initial posts from API
+  const addInitialPosts = useCallback((posts) => {
     dispatchPostList({
       type: "ADD_INITIAL_POSTS",
-      payload: {
-        posts,
-      },
+      payload: { posts },
     });
-  };
+  }, []);
 
-  const deletePost = (postId) => {
+  // Delete a post
+  const deletePost = useCallback((postId) => {
     dispatchPostList({
       type: "DELETE_POST",
-      payload: {
-        postId,
-      },
+      payload: { postId },
     });
-  };
+  }, []);
 
   return (
     <PostList.Provider
@@ -68,6 +92,8 @@ const PostListProvider = ({ children }) => {
         addPost,
         addInitialPosts,
         deletePost,
+        searchText,
+        setSearchText,
       }}
     >
       {children}

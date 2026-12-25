@@ -1,3 +1,4 @@
+
 import { useContext, useRef } from "react";
 import { PostList } from "../store/post-list-store";
 
@@ -13,11 +14,23 @@ const CreatePost = () => {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const userId = userIdElement.current.value;
-    const postTitle = postTitleElement.current.value;
-    const postBody = postBodyElement.current.value;
-    const reactions = reactionsElement.current.value;
-    const tags = tagsElement.current.value.split(" ");
+    const userId = userIdElement.current.value.trim();
+    const postTitle = postTitleElement.current.value.trim();
+    const postBody = postBodyElement.current.value.trim();
+
+    const reactions = {
+      likes: Number(reactionsElement.current.value) || 0,
+      dislikes: 0,
+    };
+
+    const tags = tagsElement.current.value
+      .split(/[,\s]+/)
+      .map((tag) => tag.trim())
+      .filter(Boolean);
+
+    if (!userId || !postTitle || !postBody) {
+      return;
+    }
 
     addPost(userId, postTitle, postBody, reactions, tags);
 
@@ -30,76 +43,90 @@ const CreatePost = () => {
 
   return (
     <form className="create-post" onSubmit={handleSubmit}>
+
+      <h3 className="mb-4">Register Your Work</h3>
+
       <div className="mb-3">
         <label htmlFor="userId" className="form-label">
-          Enter your Name
+          Your Name
         </label>
+
         <input
           type="text"
           ref={userIdElement}
           className="form-control"
           id="userId"
-          placeholder="Your User Id"
+          placeholder="Enter your name"
+          required
         />
       </div>
 
       <div className="mb-3">
         <label htmlFor="title" className="form-label">
-          Work Title
+          Your Profession
         </label>
+
         <input
           type="text"
           ref={postTitleElement}
           className="form-control"
           id="title"
-          placeholder="How you want to work"
+          placeholder="Electrician, Plumber, Carpenter..."
+          required
         />
       </div>
 
       <div className="mb-3">
         <label htmlFor="body" className="form-label">
-          Work Content
+          Describe Your Work
         </label>
+
         <textarea
           ref={postBodyElement}
           rows="4"
           className="form-control"
           id="body"
-          placeholder="Tell us more about your work"
+          placeholder="Describe your experience and services"
+          required
         />
       </div>
 
       <div className="mb-3">
         <label htmlFor="reactions" className="form-label">
-          Number of reactions
+          Initial Likes
         </label>
+
         <input
-          type="text"
+          type="number"
+          min="0"
           ref={reactionsElement}
           className="form-control"
           id="reactions"
-          placeholder="How many people reacted to your work"
+          placeholder="0"
         />
       </div>
 
       <div className="mb-3">
         <label htmlFor="tags" className="form-label">
-          Enter your talent
+          Your Skills
         </label>
+
         <input
           type="text"
           className="form-control"
           id="tags"
           ref={tagsElement}
-          placeholder="Please describe yourself"
+          placeholder="Wiring, Repair, Maintenance"
         />
       </div>
 
       <button type="submit" className="btn btn-primary">
-        Post
+        Register as Worker
       </button>
+
     </form>
   );
 };
 
 export default CreatePost;
+
